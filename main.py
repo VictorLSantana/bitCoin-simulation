@@ -15,7 +15,7 @@ def minerar_bloco(hash_anterior, num_bloco, transacoes, qtde_zeros):
     """
     Verifica se, após a concatenacao do num_bloco + transacoes + hash_anterior + nonce (variavel de interesse)  
     o novo hash gerado pelo sha256 comeca com a quantidade de zeros desejada,
-    retornando o nonce e o hash gerado.
+    retornando o nonce, o hash gerado e o tempo decorrido.
     """
     nonce = 0
     inicio = time.time()
@@ -41,7 +41,7 @@ if __name__ == "__main__":
     Lucas enviou 255VC para Alberto
     Juliana enviou 255VC para Fernanda
     """
-    qtde_zeros = 5
+    qtde_zeros = 6
     nonce, novo_hash, tempo_decorrido = minerar_bloco(hash_anterior, num_bloco, transacoes, qtde_zeros)
     print(f"O nonce minerado foi {nonce}, e o hash {novo_hash}")
     print(f"Tempo decorrido: {round(tempo_decorrido,2)} segundos para dificuldade {qtde_zeros}.")
