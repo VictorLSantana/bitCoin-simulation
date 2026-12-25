@@ -1,5 +1,6 @@
 
 from hashlib import sha256
+import time
 
 
 def aplicar_sha256(texto: str):
@@ -17,12 +18,14 @@ def minerar_bloco(hash_anterior, num_bloco, transacoes, qtde_zeros):
     retornando o nonce e o hash gerado.
     """
     nonce = 0
+    inicio = time.time()
     while True:
         texto = str(num_bloco) + transacoes + hash_anterior + str(nonce)
         novo_hash = aplicar_sha256(texto)
 
         if novo_hash.startswith("0" * qtde_zeros):
-            return nonce, novo_hash # termina a funcao
+            tempo_decorrido = time.time() - inicio
+            return nonce, novo_hash, tempo_decorrido # termina a funcao
         
         else: nonce += 1
         
@@ -38,6 +41,7 @@ if __name__ == "__main__":
     Lucas enviou 255VC para Alberto
     Juliana enviou 255VC para Fernanda
     """
-    qtde_zeros = 8
-    nonce, novo_hash = minerar_bloco(hash_anterior, num_bloco, transacoes, qtde_zeros)
+    qtde_zeros = 5
+    nonce, novo_hash, tempo_decorrido = minerar_bloco(hash_anterior, num_bloco, transacoes, qtde_zeros)
     print(f"O nonce minerado foi {nonce}, e o hash {novo_hash}")
+    print(f"Tempo decorrido: {round(tempo_decorrido,2)} segundos para dificuldade {qtde_zeros}.")
