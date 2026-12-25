@@ -8,8 +8,9 @@ def qtd_VC_aleatoria():
     return round(random.uniform(0.01, 25000), 2)
 
 def dois_nomes_diferentes():
+    # nomes não podem ter acento
     lista_nomes = [
-    "João",
+    "Joao",
     "Maria",
     "Pedro",
     "Ana",
@@ -32,12 +33,12 @@ def dois_nomes_diferentes():
     "Thiago",
     "Amanda",
     "Leonardo",
-    "Letícia",
+    "Leticia",
     "Victor",
     "Gabriela",
     "Henrique",
-    "Júlia",
-    "André",
+    "Julia",
+    "Andre",
     "Bianca"
     ] 
     nome1 = lista_nomes[random.randint(0, len(lista_nomes)-1)]
@@ -55,6 +56,7 @@ def gerar_transacoes(qtd):
         transacao = f"{nome1} enviou {dinheiro}VC para {nome2}"
         transacoes = transacoes+transacao+"\n"
         contador += 1
+    transacoes = transacoes.removesuffix("\n") # remove a última quebra de linha
     return transacoes
     
 
