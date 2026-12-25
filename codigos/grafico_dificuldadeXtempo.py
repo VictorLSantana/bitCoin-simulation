@@ -3,8 +3,8 @@ from blocos import Bloco
 import matplotlib.pyplot as plt
 
 # Definindo alguns numeros arbitrarios
-hash_anterior = "abc"
-num_bloco = 15
+hash_anterior = "0"
+num_bloco = 1
 transacoes = """
 Maria enviou 10VC para Joao
 Pedro enviou 0.3VC para Gustavo
@@ -15,14 +15,14 @@ Juliana enviou 10000VC para Fernanda
 bloco1 = Bloco(hash_bloco_anterior=hash_anterior, indice=num_bloco, transacoes= transacoes)
 nonce, novo_hash, tempo_decorrido = bloco1.minerar_bloco()
 
-def coletar_dados(hash_anterior, num_bloco, transacoes, iteracoes):
+def coletar_dados(bloco):
     tempos = []
     dificuldades = []
-    
     contador = 1
     dificuldade = 1
+    
     while contador <= iteracoes:
-        nonce, novo_hash, tempo_decorrido = minerar_bloco(hash_anterior, num_bloco, transacoes, dificuldade)
+        nonce, novo_hash, tempo_decorrido = bloco.minerar_bloco(hash_anterior, num_bloco, transacoes, dificuldade)
         
         tempo_decorrido = round(tempo_decorrido, 4)
         
