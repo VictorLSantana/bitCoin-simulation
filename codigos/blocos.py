@@ -9,6 +9,8 @@ class Bloco:
         self.transacoes = transacoes
         self.dificuldade = indice
         self.hash_bloco_atual = None
+        self.tempo_mineracao = None
+        self.nonce = None
     
     def aplicar_sha256(self, texto: str):
         """
@@ -33,7 +35,11 @@ class Bloco:
             if novo_hash.startswith("0" * self.dificuldade):
                 tempo_decorrido = time.time() - inicio
                 tempo_decorrido = round(tempo_decorrido, 4) # arredondando o tempo para 4 casas
-                self.hash_bloco_atual = novo_hash
+                
+                self.hash_bloco_atual = novo_hash # adicionando o hash atual do bloco
+                self.tempo_mineracao = tempo_decorrido # adicionando o tempo de mineracao do bloco
+                self.nonce = nonce # adicionando o nonce que fez prova de trabalho
+                
                 return nonce, novo_hash, tempo_decorrido # termina o metodo
             
             else: nonce += 1

@@ -1,35 +1,25 @@
 
-from blocos import Bloco
+from corrente import gerar_corrente
 import matplotlib.pyplot as plt
 
-# Definindo alguns numeros arbitrarios
-hash_anterior = "0"
-num_bloco = 1
-transacoes = """
-Maria enviou 10VC para Joao
-Pedro enviou 0.3VC para Gustavo
-Lucas enviou 255VC para Milena
-Juliana enviou 10000VC para Fernanda
-"""
-# Criando um bloco
-bloco1 = Bloco(hash_bloco_anterior=hash_anterior, indice=num_bloco, transacoes= transacoes)
-nonce, novo_hash, tempo_decorrido = bloco1.minerar_bloco()
 
-def coletar_dados(bloco):
+def coletar_dados(corrente):
     tempos = []
     dificuldades = []
     contador = 1
     dificuldade = 1
+    iteracoes = len(corrente)
     
-    while contador <= iteracoes:
-        nonce, novo_hash, tempo_decorrido = bloco.minerar_bloco(hash_anterior, num_bloco, transacoes, dificuldade)
-        
-        tempo_decorrido = round(tempo_decorrido, 4)
-        
-        tempos.append(tempo_decorrido)
-        dificuldades.append(dificuldade)
-        
-        print(f"Dificuldade: {dificuldade}, Nonce:{nonce}; Hash: {novo_hash}; Tempo: {tempo_decorrido} segundos")
+    for i in range(1,len(corrente)+1):
+        dificuldades.append(corrente[f"Bloco {i}"].indice)
+        tempos.append(corrente[f"Bloco {i}"].tempo_mineracao)
+    
+        print(f"""
+Dificuldade: {corrente[f"Bloco {i}"].indice};
+Nonce: {corrente[f"Bloco {i}"].nonce};
+Hash: {corrente[f"Bloco {i}"].hash_bloco_atual};
+Tempo: {corrente[f"Bloco {i}"].tempo_mineracao} segundos"""
+                  )
         
         contador += 1
         dificuldade += 1
@@ -45,14 +35,15 @@ def plotar_grafico(tempos, dificuldades):
     plt.title("Tempo de mineração por dificuldade")
     
     plt.grid(True)
-    plt.savefig(f"graficos/tempoXdificuldade{iteracoes}.png")
+    plt.savefig(f"../graficos/tempoXdificuldade{len(dificuldades)}.png")
     plt.show()
 
     
         
 if __name__ == "__main__":
-    tempos, dificuldades = coletar_dados(bloco1.hash_bloco_anterior, bloco1.indice, bloco1.transacoes, 7)
-    print(tempos)
-    print(dificuldades)
-    print(tempos[-1])
+    minha_corrente = gerar_corrente(6)
+    tempos, dificuldades = coletar_dados(minha_corrente)
+    #print(tempos)
+    #print(dificuldades)
+    #print(tempos[-1])
     plotar_grafico(tempos, dificuldades)
