@@ -41,9 +41,6 @@ def plotar_grafico(tempos, dificuldades):
     
         
 if __name__ == "__main__":
-    minha_corrente = gerar_corrente(6)
+    minha_corrente = gerar_corrente(1)
     tempos, dificuldades = coletar_dados(minha_corrente)
-    #print(tempos)
-    #print(dificuldades)
-    #print(tempos[-1])
     plotar_grafico(tempos, dificuldades)
