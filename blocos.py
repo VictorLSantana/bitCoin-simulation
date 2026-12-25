@@ -1,0 +1,43 @@
+
+from hashlib import sha256
+import time
+
+class Bloco:
+    def __init__(self, hash_bloco_anterior, indice, transacoes):
+        self.hash_bloco_anterior = hash_bloco_anterior
+        self.indice = indice
+        self.transacoes = transacoes
+        self.dificuldade = indice
+    
+    def aplicar_sha256(self, texto: str):
+        """
+        - A função sha256 só aceita a entrada em bytes, por isso o 'b' na frente da string, criando um literal do tipo byte.
+        - O .hexdigest() converte o resultado binário do hash em uma representação hexadecimal legível
+        - SHA-256 sempre produz 256 bits (32 bytes)
+        """
+        return sha256(texto.encode("ascii")).hexdigest()
+    
+    def minerar_bloco(self):
+        """
+        Verifica se, após a concatenacao do indice + transacoes + hash_bloco_anterior + nonce (variavel de interesse)  
+        o novo hash gerado pelo sha256 comeca com a quantidade de zeros desejada,
+        retornando o nonce, o hash gerado e o tempo decorrido.
+        """
+        nonce = 0
+        inicio = time.time()
+        while True:
+            texto = str(self.indice) + self.transacoes + self.hash_bloco_anterior + str(nonce)
+            novo_hash = self.aplicar_sha256(texto)
+    
+            if novo_hash.startswith("0" * self.dificuldade):
+                tempo_decorrido = time.time() - inicio
+                tempo_decorrido = round(tempo_decorrido, 4) # arredondando o tempo para 4 casas
+                return nonce, novo_hash, tempo_decorrido # termina o metodo
+            
+            else: nonce += 1
+            
+if __name__ == "__main__":
+    bloco1 = Bloco(hash_bloco_anterior="0", indice=6, transacoes= "Alice enviou 3VC para Bob")
+    
+    nonce, novo_hash, tempo_decorrido = bloco1.minerar_bloco()
+    print(f"Dificuldade: {bloco1.dificuldade}, Nonce:{nonce}; Hash: {novo_hash}; Tempo: {tempo_decorrido} segundos")

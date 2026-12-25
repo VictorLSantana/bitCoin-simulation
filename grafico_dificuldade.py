@@ -1,5 +1,5 @@
 
-from main import aplicar_sha256, minerar_bloco
+from blocos import Bloco
 import matplotlib.pyplot as plt
 
 # Definindo alguns numeros arbitrarios
@@ -11,6 +11,9 @@ Pedro enviou 0.3VC para Gustavo
 Lucas enviou 255VC para Milena
 Juliana enviou 10000VC para Fernanda
 """
+# Criando um bloco
+bloco1 = Bloco(hash_bloco_anterior=hash_anterior, indice=num_bloco, transacoes= transacoes)
+nonce, novo_hash, tempo_decorrido = bloco1.minerar_bloco()
 
 def coletar_dados(hash_anterior, num_bloco, transacoes, iteracoes):
     tempos = []
@@ -35,19 +38,21 @@ def coletar_dados(hash_anterior, num_bloco, transacoes, iteracoes):
         
         
 def plotar_grafico(tempos, dificuldades):
-    plt.plot(tempos, dificuldades)
+    plt.scatter(tempos, dificuldades)
     
     plt.xlabel("Tempo de execução em segundos")
     plt.ylabel("Qtde de zeros no início da hash (dificuldade)")
     plt.title("Tempo de mineração por dificuldade")
     
     plt.grid(True)
+    plt.savefig(f"graficos/tempoXdificuldade{iteracoes}.png")
     plt.show()
 
     
         
 if __name__ == "__main__":
-    tempos, dificuldades = coletar_dados(hash_anterior, num_bloco, transacoes, 7)
+    tempos, dificuldades = coletar_dados(bloco1.hash_bloco_anterior, bloco1.indice, bloco1.transacoes, 7)
     print(tempos)
     print(dificuldades)
+    print(tempos[-1])
     plotar_grafico(tempos, dificuldades)
