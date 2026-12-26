@@ -4,31 +4,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
-def coletar_dados(corrente):
-    tempos = []
-    dificuldades = []
-    contador = 1
-    dificuldade = 1
-    
-    for i in range(1,len(corrente)+1):
-        dificuldades.append(corrente[f"Bloco {i}"].indice)
-        tempos.append(corrente[f"Bloco {i}"].tempo_mineracao)
-    
-        print(f"""
-Dificuldade: {corrente[f"Bloco {i}"].indice};
-Nonce: {corrente[f"Bloco {i}"].nonce};
-Hash: {corrente[f"Bloco {i}"].hash_bloco_atual};
-Tempo: {corrente[f"Bloco {i}"].tempo_mineracao} segundos"""
-                  )
-        
-        contador += 1
-        dificuldade += 1
-    
-    return tempos, dificuldades
-        
         
 def plotar_grafico(tempos, dificuldades):
-    plt.scatter(tempos, dificuldades)
+    plt.plor(tempos, dificuldades)
     plt.xscale("log")
     
     plt.xlabel("Tempo de execução em segundos")
@@ -39,7 +17,7 @@ def plotar_grafico(tempos, dificuldades):
     plt.savefig(f"../graficos/tempoXdificuldade {max(dificuldades)}.png")
     plt.show()
     
-def gerar_df_tempos(qtde_blocos, amostras):
+def coletar_dados(qtde_blocos, amostras):
     """
     Recebe uma corrente (dicionário) e retorna um df onde
     as colunas são os nomes dos blocos (Bloco 1, Bloco 2, ...)
@@ -51,6 +29,7 @@ def gerar_df_tempos(qtde_blocos, amostras):
     
     blocos = list(gerar_corrente(qtde_blocos).keys()) # pegando nome das colunas "Bloco 1", "Bloco 2", ...
     data = []
+    index = []
     
     for linha in range(amostras): # qtde de linhas(amnostras)
         tempos = []
@@ -58,9 +37,11 @@ def gerar_df_tempos(qtde_blocos, amostras):
         for bloco in blocos:
             tempos.append(corrente[bloco].tempo_mineracao)
         data.append(tempos)
-        print(f"Amostra {linha} concluída")
+        index.append(f"Corrente {linha+1}")
+        print(f"Corrente {linha+1} concluída")
         
-        df = pd.DataFrame(columns=blocos, data=data)
+    # Depois de gerar todas as amostras (dentro do loop), crio o df (fora do loop)  
+    df = pd.DataFrame(columns=blocos, data=data, index=index)
         
     return df
     
@@ -68,8 +49,33 @@ def gerar_df_tempos(qtde_blocos, amostras):
     
         
 if __name__ == "__main__":
-    df = gerar_df_tempos(qtde_blocos=5, amostras=15)
+    df = coletar_dados(qtde_blocos=6, amostras=10)
+    
     print(df)
+    
+    plt.scatter(df.loc["Corrente 1", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 2", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 3", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 4", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 5", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 6", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 7", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 8", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 9", :] ,list(df.columns))
+    plt.scatter(df.loc["Corrente 10", :] ,list(df.columns))
+    
+    plt.legend((df.index.to_list()))
+    
+    plt.xlabel("Tempo de execução em segundos")
+    plt.ylabel("Qtde de zeros no início da hash (dificuldade)")
+    plt.title("Tempo de mineração para cada dificuldade")
+    
+    
+    plt.grid(True)
+    plt.savefig("../graficos/tempoXdificuldade_v2.png")
+    
+    plt.show()
+    
     
     
         
