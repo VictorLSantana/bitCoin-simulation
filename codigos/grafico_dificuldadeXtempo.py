@@ -1,6 +1,7 @@
 
 from corrente import gerar_corrente
 import matplotlib.pyplot as plt
+import pandas as pd
 
 
 def coletar_dados(corrente):
@@ -8,7 +9,6 @@ def coletar_dados(corrente):
     dificuldades = []
     contador = 1
     dificuldade = 1
-    iteracoes = len(corrente)
     
     for i in range(1,len(corrente)+1):
         dificuldades.append(corrente[f"Bloco {i}"].indice)
@@ -29,18 +29,47 @@ Tempo: {corrente[f"Bloco {i}"].tempo_mineracao} segundos"""
         
 def plotar_grafico(tempos, dificuldades):
     plt.scatter(tempos, dificuldades)
+    plt.xscale("log")
     
     plt.xlabel("Tempo de execução em segundos")
     plt.ylabel("Qtde de zeros no início da hash (dificuldade)")
-    plt.title("Tempo de mineração por dificuldade")
+    plt.title(f"Tempo de mineração para dificuldade {max(dificuldades)}")
     
     plt.grid(True)
-    plt.savefig(f"../graficos/tempoXdificuldade{len(dificuldades)}.png")
+    plt.savefig(f"../graficos/tempoXdificuldade {max(dificuldades)}.png")
     plt.show()
+    
+def gerar_df_tempos(qtde_blocos, amostras):
+    """
+    Recebe uma corrente (dicionário) e retorna um df onde
+    as colunas são os nomes dos blocos (Bloco 1, Bloco 2, ...)
+    e as  linhas com cada tempo de mineração do respectivo bloco
+    qtde_blocos -> Colunas
+    amostras    -> Linhas
+    
+    """
+    
+    blocos = list(gerar_corrente(qtde_blocos).keys()) # pegando nome das colunas "Bloco 1", "Bloco 2", ...
+    data = []
+    
+    for linha in range(amostras): # qtde de linhas(amnostras)
+        tempos = []
+        corrente = gerar_corrente(qtde_blocos)
+        for bloco in blocos:
+            tempos.append(corrente[bloco].tempo_mineracao)
+        data.append(tempos)
+        print(f"Amostra {linha} concluída")
+        
+        df = pd.DataFrame(columns=blocos, data=data)
+        
+    return df
+    
 
     
         
 if __name__ == "__main__":
-    minha_corrente = gerar_corrente(1)
-    tempos, dificuldades = coletar_dados(minha_corrente)
-    plotar_grafico(tempos, dificuldades)
+    df = gerar_df_tempos(qtde_blocos=5, amostras=15)
+    print(df)
+    
+    
+        

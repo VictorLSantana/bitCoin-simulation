@@ -9,9 +9,9 @@ def gerar_corrente(qntd_blocos_na_corrente):
     corrente = {}
 
     # Criando o primeiro bloco da corrente fora do loop
-    bloco = Bloco(hash_bloco_anterior="0", indice=1, transacoes=gerar_transacoes(10)) # como é o primeiro bloco o hash do bloco anterior é 0
-    bloco.minerar_bloco() # para gerar o hash_bloco_atual para o bloco
-    corrente["Bloco 1"] = bloco
+    bloco1 = Bloco(hash_bloco_anterior="0", indice=1, transacoes=gerar_transacoes(10)) # como é o primeiro bloco o hash do bloco anterior é 0
+    bloco1.minerar_bloco() # para gerar o hash_bloco_atual, tempo_mineracao, e o nonce para o bloco
+    corrente["Bloco 1"] = bloco1
 
     while contador < qntd_blocos_na_corrente:
         corrente[f"Bloco {contador+1}"] = Bloco(
@@ -19,7 +19,7 @@ def gerar_corrente(qntd_blocos_na_corrente):
             indice=contador+1,
             transacoes= gerar_transacoes(10))
 
-        corrente[f"Bloco {contador+1}"].minerar_bloco() # para gerar o hash_bloco_atual para o bloco
+        corrente[f"Bloco {contador+1}"].minerar_bloco() # para gerar o hash_bloco_atual, tempo_mineracao, e o nonce para o bloco
 
         contador += 1
         

@@ -7,14 +7,14 @@ class Bloco:
         self.hash_bloco_anterior = hash_bloco_anterior
         self.indice = indice
         self.transacoes = transacoes
-        self.dificuldade = indice
-        self.hash_bloco_atual = None
-        self.tempo_mineracao = None
-        self.nonce = None
+        self.dificuldade = indice # dificuldade é a quantidade de zeros que o hash tem que começar, isso equivale ao indice do bloco
+        self.hash_bloco_atual = None # será gerado após a mineracao, comeca como None
+        self.tempo_mineracao = None # será gerado após a mineracao, comeca como None
+        self.nonce = None # será gerado após a mineracao, comeca como None
     
     def aplicar_sha256(self, texto: str):
         """
-        - A função sha256 só aceita a entrada em bytes, por isso o 'b' na frente da string, criando um literal do tipo byte.
+        - A função sha256 só aceita a entrada em bytes, por isso o encode("ascii"), criando um literal do tipo byte.
         - O .hexdigest() converte o resultado binário do hash em uma representação hexadecimal legível
         - SHA-256 sempre produz 256 bits (32 bytes)
         """
@@ -22,7 +22,7 @@ class Bloco:
     
     def minerar_bloco(self):
         """
-        Verifica se, após a concatenacao do indice + transacoes + hash_bloco_anterior + nonce (variavel de interesse)  
+        Verifica se, após a concatenacao do indice + transacoes + hash_bloco_anterior + nonce (variavel de interesse para prova de trabalho)  
         o novo hash gerado pelo sha256 comeca com a quantidade de zeros desejada,
         retornando o nonce, o hash gerado e o tempo decorrido.
         """
