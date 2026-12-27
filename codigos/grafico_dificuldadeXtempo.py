@@ -17,12 +17,16 @@ def plotar_grafico_scatter(df):
         # y -> coluna Bloco n
         
         plt.scatter([bloco] * n_linhas, df[bloco], label=bloco, s=80, alpha=0.8)
-        plt.scatter(bloco, df[bloco].median(), color="black", s=90, marker="D",zorder=5, label="Mediana" if bloco=="Bloco 1" else "")
+        plt.scatter(bloco, df[bloco].median(), color="black", s=90, marker="D",zorder=5, label="Mediana" if bloco==f"Bloco {n_colunas}" else "")
         
 
     plt.yscale("log")
-    plt.xlabel("Qtde de zeros no início da hash (dificuldade)")
+    plt.ylim(bottom=0.00001)
+    plt.ylim(top=1000)
     plt.ylabel("Tempo de execução em segundos")
+    
+    plt.xlabel("Qtde de zeros no início da hash (dificuldade)")
+    
     plt.title(f"Tempo de mineração para cada dificuldade com {n_linhas} correntes")
     
     
@@ -66,8 +70,8 @@ def coletar_dados(qtde_blocos, amostras):
     
         
 if __name__ == "__main__":
-    df = coletar_dados(qtde_blocos=6, amostras=16)
-    #df = pd.read_csv("../dados/df-5_blocos-15_amostras.csv", index_col=0)
+    df = coletar_dados(qtde_blocos=6, amostras=30)
+    #df = pd.read_csv("../dados/df-6_blocos-16_amostras.csv", index_col=0)
     plotar_grafico_scatter(df)
     print(df)
     
