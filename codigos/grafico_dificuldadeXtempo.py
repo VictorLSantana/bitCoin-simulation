@@ -1,22 +1,33 @@
 
 from corrente import gerar_corrente
+
 import matplotlib.pyplot as plt
 import pandas as pd
 
 
         
-def plotar_grafico(tempos, dificuldades):
-    plt.plor(tempos, dificuldades)
-    plt.xscale("log")
+def plotar_grafico_scatter(df):
+    n_linhas = df.shape[0] # número de linhas
+    nome_colunas = list(df.columns) # lista com nome das colunas
     
-    plt.xlabel("Tempo de execução em segundos")
-    plt.ylabel("Qtde de zeros no início da hash (dificuldade)")
-    plt.title(f"Tempo de mineração para dificuldade {max(dificuldades)}")
+    plt.figure(figsize=(12,8)) # tamanho da figura        
     
-    plt.grid(True)
-    plt.savefig(f"../graficos/tempoXdificuldade {max(dificuldades)}.png")
+    for bloco in nome_colunas: # iterando nos elementos da lista de nomes das colunas
+        # x -> ["Bloco n"] ... ["Bloco n"] - n_linha vezes
+        # y -> coluna Bloco n
+        plt.scatter([bloco] * n_linhas, df[bloco], label=bloco, s=80, alpha=0.8)
+
+    
+    plt.xlabel("Qtde de zeros no início da hash (dificuldade)")
+    plt.ylabel("Tempo de execução em segundos")
+    plt.title("Tempo de mineração para cada dificuldade")
+    
+    
+    plt.grid(axis='y', linestyle='--', alpha=0.7)
+    plt.legend(title='Blocos', bbox_to_anchor=(1.05, 1), loc='upper left')
+    plt.savefig("../graficos/tempoXdificuldade_v2.png")
     plt.show()
-    
+
 def coletar_dados(qtde_blocos, amostras):
     """
     Recebe uma corrente (dicionário) e retorna um df onde
@@ -49,33 +60,9 @@ def coletar_dados(qtde_blocos, amostras):
     
         
 if __name__ == "__main__":
-    df = coletar_dados(qtde_blocos=6, amostras=10)
-    
+    df = coletar_dados(qtde_blocos=5, amostras=5)
+    plotar_grafico_scatter(df)
     print(df)
-    
-    plt.scatter(df.loc["Corrente 1", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 2", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 3", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 4", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 5", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 6", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 7", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 8", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 9", :] ,list(df.columns))
-    plt.scatter(df.loc["Corrente 10", :] ,list(df.columns))
-    
-    plt.legend((df.index.to_list()))
-    
-    plt.xlabel("Tempo de execução em segundos")
-    plt.ylabel("Qtde de zeros no início da hash (dificuldade)")
-    plt.title("Tempo de mineração para cada dificuldade")
-    
-    
-    plt.grid(True)
-    plt.savefig("../graficos/tempoXdificuldade_v2.png")
-    
-    plt.show()
-    
     
     
         
