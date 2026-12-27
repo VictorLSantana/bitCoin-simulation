@@ -7,7 +7,7 @@ import pandas as pd
 
         
 def plotar_grafico_scatter(df):
-    n_linhas = df.shape[0] # número de linhas
+    n_linhas, n_colunas = df.shape # número de linhas e colunas
     nome_colunas = list(df.columns) # lista com nome das colunas
     
     plt.figure(figsize=(12,8)) # tamanho da figura        
@@ -15,17 +15,20 @@ def plotar_grafico_scatter(df):
     for bloco in nome_colunas: # iterando nos elementos da lista de nomes das colunas
         # x -> ["Bloco n"] ... ["Bloco n"] - n_linha vezes
         # y -> coluna Bloco n
+        
         plt.scatter([bloco] * n_linhas, df[bloco], label=bloco, s=80, alpha=0.8)
+        plt.scatter(bloco, df[bloco].median(), color="black", s=90, marker="D",zorder=5, label="Mediana" if bloco=="Bloco 1" else "")
+        
 
-    
+    plt.yscale("log")
     plt.xlabel("Qtde de zeros no início da hash (dificuldade)")
     plt.ylabel("Tempo de execução em segundos")
-    plt.title("Tempo de mineração para cada dificuldade")
+    plt.title(f"Tempo de mineração para cada dificuldade com {n_linhas} correntes")
     
     
     plt.grid(axis='y', linestyle='--', alpha=0.7)
-    plt.legend(title='Blocos', bbox_to_anchor=(1.05, 1), loc='upper left')
-    plt.savefig("../graficos/tempoXdificuldade_v2.png")
+    plt.legend(title='Blocos')
+    plt.savefig(f"../graficos/tempoXdificuldade-{n_colunas}_blocos-{n_linhas}_amostras.png")
     plt.show()
 
 def coletar_dados(qtde_blocos, amostras):
@@ -53,14 +56,18 @@ def coletar_dados(qtde_blocos, amostras):
         
     # Depois de gerar todas as amostras (dentro do loop), crio o df (fora do loop)  
     df = pd.DataFrame(columns=blocos, data=data, index=index)
-        
+      
+    # Salva o df para futuras análises  
+    df.to_csv(f"../dados/df-{qtde_blocos}_blocos-{amostras}_amostras.csv")
+    
     return df
     
 
     
         
 if __name__ == "__main__":
-    df = coletar_dados(qtde_blocos=5, amostras=5)
+    df = coletar_dados(qtde_blocos=6, amostras=16)
+    #df = pd.read_csv("../dados/df-5_blocos-15_amostras.csv", index_col=0)
     plotar_grafico_scatter(df)
     print(df)
     
