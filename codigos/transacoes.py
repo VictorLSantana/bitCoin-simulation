@@ -48,15 +48,22 @@ def dois_nomes_diferentes():
     return nome1, nome2
 
 def gerar_transacoes(qtd):
-    contador = 0
+    contador = 1
     transacoes = ""
-    while contador < qtd:
-        nome1, nome2 = dois_nomes_diferentes()
-        dinheiro = qtd_VC_aleatoria()
-        transacao = f"{nome1} enviou {dinheiro}VC para {nome2}"
-        transacoes = transacoes+transacao+"\n"
+    while contador <= qtd:
+        quebra_linha = int(round(qtd/2, 0)) # quebrar linha na metade
+        nome1, nome2 = dois_nomes_diferentes() # dois nomes aleatorios
+        dinheiro = qtd_VC_aleatoria() # valor de VC aleatorio
+        transacao = f"{nome1} enviou {dinheiro}VC para {nome2}" # montando uma transacao
+        
+        if contador == quebra_linha:
+            transacoes = transacoes+transacao+"\n            ...                \n"
+        else:
+            transacoes = transacoes+transacao+"\n"
+        
         contador += 1
     transacoes = transacoes.removesuffix("\n") # remove a última quebra de linha
+    transacoes = transacoes.removeprefix("") # remove primeiro espaco vazio
     return transacoes
     
 
