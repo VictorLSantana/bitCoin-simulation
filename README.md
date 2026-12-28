@@ -6,7 +6,7 @@ Projeto em Python usando POO que simula dois mecanismos centrais de uma blockcha
 
 ## A corrente
 
-![Corrente de blocos](graficos/corrente6.png)
+![Corrente de blocos](graficos/corrente4.png)
 
 Cada bloco guarda:
 

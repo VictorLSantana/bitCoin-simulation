@@ -21,7 +21,7 @@ def desenhar(corrente):
     total = n * (LARGURA + ESPACO) - ESPACO
 
     # cada unidade do desenho vale 1 polegada, para o texto caber nos cartões
-    fig, ax = plt.subplots(figsize=(12,8))
+    fig, ax = plt.subplots(figsize=(13,8))
     fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
 
     for i in range(n):

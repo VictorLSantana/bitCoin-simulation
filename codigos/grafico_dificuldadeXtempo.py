@@ -89,8 +89,8 @@ def plotar_grafico_linha(df):
         plt.ylim(top=1000)
         plt.ylabel("Tempo de execução em segundos")
         
-        plt.xticks(range(1, nome_colunas+1))
-        plt.xlim(1, 30)
+        plt.xticks(range(1, n_linhas+1))
+        plt.xlim(1, n_linhas)
         plt.xlabel(f"Amostras para o {bloco}")
         
         plt.title(f"Tempo de mineração para {bloco} com {n_linhas} amostras")
